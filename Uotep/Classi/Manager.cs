@@ -1193,7 +1193,7 @@ ORDER BY LOGS.[Data Accesso] DESC";
             //executeSql(setContext);
 
             string sql = "SELECT P.*, S.Nominativo AS NomeOperatore FROM Principale P LEFT JOIN operatore S ON P.matricola = S.matricola " +
-                " WHERE P.Nr_Protocollo = " + protocollo + " and anno = '" + anno +
+                " WHERE P.Nr_Protocollo = '" + protocollo + "' and anno = '" + anno +
                 "' AND 'User:" + sessionUser + "' = 'User:" + sessionUser + "' order by dataarrivo desc"; //condizione fantasma per forzare l'uso del CONTEXT_INFO e permettere al trigger di leggere l'utente della sessione SQL
             //"SELECT * FROM Principale where Nr_Protocollo = " + protocollo + " and anno = '" + anno + "' order by dataarrivo desc";
             using (SqlConnection conn = new SqlConnection(ConnString))
@@ -1627,7 +1627,7 @@ ORDER BY LOGS.[Data Accesso] DESC";
 
 
             string sql = "SELECT P.*, S.Nominativo AS NomeOperatore FROM Principale P LEFT JOIN operatore S ON P.matricola = S.matricola " +
-                " where nr_pratica = '" + pratica + "' order by dataarrivo desc";
+                " where nr_pratica like '%" + pratica + "%' order by dataarrivo desc";
 
             //string sql = "SELECT * FROM Principale where nr_pratica = '" + pratica + "' order by dataarrivo desc";
             using (SqlConnection conn = new SqlConnection(ConnString))
