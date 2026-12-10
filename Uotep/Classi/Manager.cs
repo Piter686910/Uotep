@@ -2393,7 +2393,7 @@ ORDER BY LOGS.[Data Accesso] DESC";
                         if (pratica[1] == "Doppione")
                             //sql = "SELECT  * FROM ArchivioUote where arch_numPratica = '" + pratica[2].Replace("'", "''") + "' and arch_doppione in ('bis', 'tris', 'quater')  ORDER BY arch_datault_intervento desc ";
 
-                            sql = "SELECT * FROM ArchivioUote WHERE arch_numPratica = '" + pratica[2].Replace("'", "''") + "' AND(arch_doppione = 'bis' OR arch_doppione = 'ter' OR arch_doppione = 'quater' OR arch_doppione is null or arch_doppione='') " +
+                            sql = "SELECT * FROM ArchivioUote WHERE arch_numPratica like '%" + pratica[2].Replace("'", "''") + "%' AND(arch_doppione = 'bis' OR arch_doppione = 'ter' OR arch_doppione = 'quater' OR arch_doppione is null or arch_doppione='') " +
                                     " ORDER BY arch_datault_intervento DESC";
 
                         //  sql= "SELECT * FROM ArchivioUote WHERE arch_numPratica =  '" + pratica[2].Replace("'", "''")  + " AND id_Archivio = (SELECT MAX(id_Archivio) FROM ArchivioUote WHERE arch_numPratica = '" + pratica[2].Replace("'", "''") + "')";
@@ -2401,7 +2401,7 @@ ORDER BY LOGS.[Data Accesso] DESC";
                         {
                             if (!String.IsNullOrEmpty(pratica[1]))
                                 //sql = "SELECT top 1 * FROM ArchivioUote where arch_numPratica = '" + pratica[1].Replace("'", "''") + "' order by id_Archivio desc";
-                                sql = "SELECT * FROM ArchivioUote WHERE arch_numPratica =  '" + pratica[1].Replace("'", "''") + "' AND id_Archivio = (SELECT MAX(id_Archivio) FROM ArchivioUote WHERE arch_numPratica = '" + pratica[1].Replace("'", "''") + "')";
+                                sql = "SELECT * FROM ArchivioUote WHERE arch_numPratica like  '%" + pratica[1].Replace("'", "''") + "%' AND id_Archivio = (SELECT MAX(id_Archivio) FROM ArchivioUote WHERE arch_numPratica like '%" + pratica[1].Replace("'", "''") + "%')";
                         }
 
                         break;
@@ -2410,10 +2410,10 @@ ORDER BY LOGS.[Data Accesso] DESC";
                         {
                             // sql = "SELECT * FROM ArchivioUoteStorico where sarch_numPratica = '" + pratica[1].Replace("'", "''") + "'";
                             //se non c'è in archiviostorico procedo a prendere l'ultimo inserimento in archivioUote
-                            sql = "IF EXISTS(SELECT 1 FROM ArchivioUoteStorico WHERE arch_numPratica = '" + pratica[1].Replace("'", "''") + "') BEGIN SELECT* FROM ArchivioUoteStorico WHERE arch_numPratica ='" +
-                                   pratica[1].Replace("'", "''") + "' END ELSE " +
+                            sql = "IF EXISTS(SELECT 1 FROM ArchivioUoteStorico WHERE arch_numPratica like '%" + pratica[1].Replace("'", "''") + "%') BEGIN SELECT* FROM ArchivioUoteStorico WHERE arch_numPratica like '%" +
+                                   pratica[1].Replace("'", "''") + "%' END ELSE " +
                                   " BEGIN " +
-                                  "SELECT* FROM ArchivioUote WHERE arch_numPratica = '" + pratica[1].Replace("'", "''") + "' AND id_Archivio = (SELECT MAX(id_Archivio) FROM ArchivioUote WHERE arch_numPratica = '" + pratica[1].Replace("'", "''") + "') END";
+                                  "SELECT* FROM ArchivioUote WHERE arch_numPratica like '%" + pratica[1].Replace("'", "''") + "%' AND id_Archivio = (SELECT MAX(id_Archivio) FROM ArchivioUote WHERE arch_numPratica like '%" + pratica[1].Replace("'", "''") + "%') END";
                         }
 
                         break;

@@ -675,8 +675,15 @@
 
                                 <Columns>
                                     <asp:BoundField DataField="id_Archivio" HeaderText="ID" Visible="false" />
-                                    <asp:BoundField DataField="arch_numPratica" HeaderText="N° Pratica" ItemStyle-Font-Bold="true" />
-                                    <asp:BoundField DataField="arch_doppione" HeaderText="Dopp." ItemStyle-HorizontalAlign="Center" />
+                                    <asp:BoundField DataField="arch_numPratica"
+                                        HeaderText="N° Pratica"
+                                        ItemStyle-Font-Bold="true"
+                                        ItemStyle-Wrap="false"
+                                        HeaderStyle-Wrap="false" />
+                                    <asp:BoundField DataField="arch_doppione"
+                                        HeaderText="Dopp."
+                                        ItemStyle-HorizontalAlign="Center"
+                                        ItemStyle-CssClass="uppercase-text" />
 
                                     <asp:TemplateField HeaderText="Responsabile">
                                         <HeaderTemplate>
