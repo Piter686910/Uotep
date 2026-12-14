@@ -726,7 +726,7 @@
                                 <div class="small text-muted">
                                     <asp:Label ID="lblInfoPagine" runat="server" Text="Pagina"></asp:Label>
                                     <strong>
-                                        <asp:Label ID="lblNumRighe" runat="server" Text=""></asp:Label></strong>
+                                        <asp:Label ID="lblNumRighe" runat="server" Text="" ForeColor="Red"></asp:Label></strong>
                                 </div>
                             </div>
                             <div class="table-responsive">

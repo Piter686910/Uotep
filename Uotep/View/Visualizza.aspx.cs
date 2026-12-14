@@ -848,6 +848,7 @@ namespace Uotep
             //PopulateGridView(columnName, HfFiltroNominativo.Value); // Esempio di funzione di filtro
             //            apripopup_Click(sender, e);
             ScriptManager.RegisterStartupScript(this, GetType(), "ShowPopup", "$('#ModalRicerca').modal('show');", true);
+
         }
 
         protected void txtFilterAccertatori_TextChanged(object sender, EventArgs e)
@@ -916,53 +917,54 @@ namespace Uotep
         private void PopulateGridView(string filterColumn = "", string filterColumn1 = "", string filterColumn2 = "", string filterColumn3 = "", string filterValue = "")
         {
 
-            DataTable dt = new DataTable();
+                DataTable dt = new DataTable();
             string filterExpression = string.Empty;
-            dt = GetOriginalData(); // ricerco la lista nuovamente
+         
             try
             {
+                dt = GetOriginalData(); // ricerco la lista nuovamente
                 //applico il filtro
-                if (!string.IsNullOrEmpty(filterColumn) && !string.IsNullOrEmpty(filterValue))
-                {
+                //if (!string.IsNullOrEmpty(filterColumn) && !string.IsNullOrEmpty(filterValue))
+                //{
 
 
-                    if (String.IsNullOrWhiteSpace(filterColumn1) && String.IsNullOrWhiteSpace(filterColumn2))
-                    {
-                        filterExpression = $"{filterColumn} LIKE ('%{filterValue.Replace("'", "''")}%')";
-                    }
-                    else if (String.IsNullOrWhiteSpace(filterColumn2))
-                    {
-                        filterExpression = $"{filterColumn} LIKE ('%{filterValue.Replace("'", "''")}%') or {filterColumn1} LIKE ('%{filterValue.Replace("'", "''")}%')";
-                    }
-                    else
-                    {
-                        filterExpression = $"{filterColumn} LIKE ('%{filterValue.Replace("'", "''")}%') or {filterColumn1} LIKE ('%{filterValue.Replace("'", "''")}%') or {filterColumn2} LIKE ('%{filterValue.Replace("'", "''")}%')";
-                    }
+                //    if (String.IsNullOrWhiteSpace(filterColumn1) && String.IsNullOrWhiteSpace(filterColumn2))
+                //    {
+                //        filterExpression = $"{filterColumn} LIKE ('%{filterValue.Replace("'", "''")}%')";
+                //    }
+                //    else if (String.IsNullOrWhiteSpace(filterColumn2))
+                //    {
+                //        filterExpression = $"{filterColumn} LIKE ('%{filterValue.Replace("'", "''")}%') or {filterColumn1} LIKE ('%{filterValue.Replace("'", "''")}%')";
+                //    }
+                //    else
+                //    {
+                //        filterExpression = $"{filterColumn} LIKE ('%{filterValue.Replace("'", "''")}%') or {filterColumn1} LIKE ('%{filterValue.Replace("'", "''")}%') or {filterColumn2} LIKE ('%{filterValue.Replace("'", "''")}%')";
+                //    }
 
 
-                    DataRow[] filteredRows = dt.Select(filterExpression);
+                //    DataRow[] filteredRows = dt.Select(filterExpression);
 
-                    if (filteredRows.Length > 0)
-                    {
-                        DataTable filteredDt = dt.Clone();
-                        foreach (DataRow row in filteredRows)
-                        {
-                            filteredDt.ImportRow(row);
-                        }
-                        gvPopup.DataSource = filteredDt;
-                    }
-                    else
-                    {
-                        gvPopup.DataSource = null;
+                //    if (filteredRows.Length > 0)
+                //    {
+                //        DataTable filteredDt = dt.Clone();
+                //        foreach (DataRow row in filteredRows)
+                //        {
+                //            filteredDt.ImportRow(row);
+                //        }
+                //        gvPopup.DataSource = filteredDt;
+                //    }
+                //    else
+                //    {
+                //        gvPopup.DataSource = null;
 
-                    }
+                //    }
 
-                }
-                else
-                {
-                    gvPopup.DataSource = dt; // Nessun filtro
-                }
-                gvPopup.DataBind();
+                //}
+                //else
+                //{
+                //    gvPopup.DataSource = dt; // Nessun filtro
+                //}
+                //gvPopup.DataBind();
             }
             catch (Exception ex)
             {
@@ -1047,6 +1049,7 @@ namespace Uotep
             DataTable pratica = new DataTable();
             DataView dv = new DataView();
             Manager mn = new Manager();
+            string filtromessaggio = string.Empty;
             string filtro = string.Empty;
             ////verifico se provengo da ricerca archivio nel caso procedo con la ricerca in db
             if (Session["ListRicerca"] != null)
@@ -1068,7 +1071,7 @@ namespace Uotep
 
                         filtro = $"Nominativo LIKE '%{HfFiltroNominativo.Value}%'";
                         dv = new DataView(pratica);
-
+                        filtromessaggio = HfFiltroNominativo.Value;
                         dv.RowFilter = filtro;
 
                         break;
@@ -1076,7 +1079,7 @@ namespace Uotep
 
                         filtro = $"Indirizzo LIKE '%{HfFiltroIndirizzo.Value}%'";
                         dv = new DataView(pratica);
-
+                        filtromessaggio = HfFiltroIndirizzo.Value;
                         dv.RowFilter = filtro;
                         break;
                     case "Accertatori":
@@ -1086,7 +1089,7 @@ namespace Uotep
                                  $"Accertatori3 LIKE '%{valoreCerca}%' OR " +
                                 $"Accertatori4 LIKE '%{valoreCerca}%')";
                         dv = new DataView(pratica);
-
+                        filtromessaggio = HfFiltroAccertatori.Value;
                         dv.RowFilter = filtro;
 
                         break;
@@ -1094,7 +1097,7 @@ namespace Uotep
 
                         filtro = $"Sigla LIKE '%{HfFiltroSigla.Value}%'";
                         dv = new DataView(pratica);
-
+                        filtromessaggio = HfFiltroSigla.Value;
                         dv.RowFilter = filtro;
 
                         break;
@@ -1106,7 +1109,7 @@ namespace Uotep
                     //   apripopupPratica_Click(sender, e);
                     gvPopup.DataSource = dv;
                     gvPopup.DataBind();
-
+                    lblNumRighe.Text = " - Num. righe trovate:" + dv.Count.ToString() +" per il filtro: " + filtromessaggio.ToUpper();
                     txtPratica.Enabled = false;
                     // Salva la lista nella Sessione
                     Session["ListRicerca"] = ListRicerca;
