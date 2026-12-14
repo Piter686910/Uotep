@@ -1182,7 +1182,15 @@ namespace Uotep
         protected void btBack_Click(object sender, EventArgs e)
         {
             gvPopup.DataSource = Session["ListPratiche"];
+            DataTable totrighe = Session["ListPratiche"] as DataTable;
             gvPopup.DataBind();
+            HfFiltroNominativo.Value = string.Empty;
+            HfFiltroNota.Value = string.Empty;
+            HfFiltroIndirizzo.Value = string.Empty;
+            HfFiltroAccertatori.Value = string.Empty;
+            HfFiltroSigla.Value = string.Empty;
+
+            lblNumRighe.Text = " - Num. righe trovate: " + totrighe.Rows.Count.ToString();
             ScriptManager.RegisterStartupScript(this, GetType(), "ShowPopup", "$('#ModalRicerca').modal('show');", true);
         }
 
