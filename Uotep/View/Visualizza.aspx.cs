@@ -1110,7 +1110,7 @@ namespace Uotep
                     gvPopup.DataSource = dv;
                     gvPopup.DataBind();
                     lblNumRighe.Text = " - Num. righe trovate:" + dv.Count.ToString() +" per il filtro: " + filtromessaggio.ToUpper();
-                    txtPratica.Enabled = false;
+                    //txtPratica.Enabled = false;
                     // Salva la lista nella Sessione
                     Session["ListRicerca"] = ListRicerca;
                 }
