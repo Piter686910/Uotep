@@ -1104,8 +1104,8 @@ namespace Uotep
                     //   apripopupPratica_Click(sender, e);
                     gvPopup.DataSource = dv;
                     gvPopup.DataBind();
-                    lblNumRighe.Text = " - Num. righe trovate: " + dv.Rows.Count.ToString() + " per il filtro: " + filtromessaggio;
-                    txtPratica.Enabled = false;
+                    lblNumRighe.Text = " - Num. righe trovate: " + dv.Count.ToString() + " per il filtro: " + filtromessaggio;
+                    //txtPratica.Enabled = false;
                     // Salva la lista nella Sessione
                     Session["ListRicerca"] = ListRicerca;
                 }
