@@ -18,6 +18,7 @@ using DocumentFormat.OpenXml.Vml;
 using DocumentFormat.OpenXml.Wordprocessing;
 using iText.Forms.Form.Element;
 using Microsoft.Ajax.Utilities;
+using Microsoft.Office.Interop.Word;
 using Microsoft.Reporting.Map.WebForms.BingMaps;
 using Microsoft.ReportingServices.ReportProcessing.ReportObjectModel;
 using Org.BouncyCastle.Asn1.X500;
@@ -64,7 +65,7 @@ namespace Uotep.Classi
         public String LogFile = ConfigurationManager.AppSettings["LogFile"] + DateTime.Now.ToString("dd-MM-yyyy") + ".txt";
         public string msg = string.Empty;
         //delete
-      
+
         public Boolean DeleteMatricola(String matricola)
         {
 
@@ -2065,14 +2066,14 @@ ORDER BY LOGS.[Data Accesso] DESC";
             string sql = string.Empty;
             DataTable tb = new DataTable();
 
-            
+
             sql = "SELECT * FROM ProgrPratica WHERE quartiere LIKE @quartiere";
 
             using (SqlConnection conn = new SqlConnection(ConnString))
             {
                 using (SqlCommand cmd = new SqlCommand(sql, conn))
                 {
-                    
+
                     string valoreRicerca = "%" + quartiere + "%";
 
                     cmd.Parameters.AddWithValue("@quartiere", (object)valoreRicerca ?? DBNull.Value);
@@ -2245,6 +2246,22 @@ ORDER BY LOGS.[Data Accesso] DESC";
                 return tb = FillTable(sql, conn, out msg);
             }
         }
+        //I 19/12/26 Firma
+        public DataTable GetFirme()
+        {
+            string sql = string.Empty;
+            DataTable tb = new DataTable();
+
+
+            sql = "SELECT * FROM firme ";
+
+            using (SqlConnection conn = new SqlConnection(ConnString))
+            {
+                return tb = FillTable(sql, conn, out msg);
+            }
+        }
+
+        //F 19/12/26 Firma
         public DataTable getAutoBySigla(string sigla)
         {
             string sql = string.Empty;
@@ -3222,7 +3239,7 @@ ORDER BY LOGS.[Data Accesso] DESC";
             }
             catch { /* Gestione silenziosa errori di log */ }
         }
-       
+
         public Boolean InsSchedaDipendente(SchedaDipendenteClass scheda)
         {
             Boolean resp = true;
@@ -4504,7 +4521,7 @@ ORDER BY LOGS.[Data Accesso] DESC";
             }
 
         }
-        
+
 
         public Boolean InsGestionePratica(GestionePratiche pr)
         {
@@ -4785,12 +4802,46 @@ ORDER BY LOGS.[Data Accesso] DESC";
 
             using (SqlConnection conn = new SqlConnection(ConnString))
             {
+
                 string msg = string.Empty;
                 return tb = FillTable(sql, conn, out msg);
+
             }
 
 
         }
+
+
+
+        public DataTable getVerificheOccupazionali(int anno, string tipologia)
+        {
+
+            string sql = string.Empty;
+
+            DataTable tb = new DataTable();
+            sql = "SELECT tipologia_atto, COUNT(*) AS totale FROM principale WHERE anno = @anno and tipologia_atto = @tipologia GROUP BY tipologia_atto;";
+
+            using (SqlConnection conn = new SqlConnection(ConnString))
+            {
+                using (SqlCommand cmd = new SqlCommand(sql, conn))
+                {
+                    cmd.Parameters.Add("@tipologia", SqlDbType.VarChar, -1).Value = tipologia;
+
+                    cmd.Parameters.Add("@anno", SqlDbType.VarChar, -1).Value = anno;
+                    string msg = string.Empty;
+                    //return tb = FillTable(sql, conn, out msg);
+                    using (SqlDataAdapter da = new SqlDataAdapter(cmd))
+                    {
+                        da.Fill(tb);
+                    }
+                }
+
+            }
+            return tb;
+        }
+
+
+
         /// <summary>
         /// calcola statistiche annuali
         /// </summary>
@@ -7535,7 +7586,87 @@ ORDER BY LOGS.[Data Accesso] DESC";
             return resp;
 
         }
+        //I 19/12/26 Firma
+        public Boolean UpdFirme(string cdr, string estensore, bool CkCdr, bool Ckest)
+        {
+            bool resp = true;
 
+            string sql_Upd = String.Empty;
+            int res = 0;
+            try
+            {
+
+                //sql_Upd = "update firme set cdr = @cdr , estensore = @estensore, predefinitoEstensore=@predefinitoEstensore, predefinitoCdr =@predefinitoCdr ";
+
+                using (SqlConnection conn = new SqlConnection(ConnString))
+                {
+                    conn.Open();
+                    SqlCommand command = conn.CreateCommand();
+                    if (Ckest == true && CkCdr == false)
+                    {
+                        sql_Upd = "update firme set estensore = @estensore, predefinitoEstensore=@predefinitoEstensore";
+                        command.Parameters.AddWithValue("@estensore", (object)estensore ?? DBNull.Value);
+                        command.Parameters.AddWithValue("@predefinitoEstensore", (object)Ckest ?? DBNull.Value);
+                        //command.CommandText = sql_Upd;
+                    }
+                    if (CkCdr == true && Ckest == false)
+                    {
+                        sql_Upd = "update firme set cdr = @cdr, predefinitoCdr=@predefinitoCdr";
+
+
+                        command.Parameters.AddWithValue("@cdr", (object)cdr ?? DBNull.Value);
+
+                        command.Parameters.AddWithValue("@predefinitoCdr", (object)CkCdr ?? DBNull.Value);
+                        //command.CommandText = sql_Upd;
+                    }
+                    else if (Ckest == true && CkCdr == true) {
+                        sql_Upd = "update firme set cdr = @cdr, predefinitoCdr=@predefinitoCdr,estensore = @estensore, predefinitoEstensore=@predefinitoEstensore";
+                        command.Parameters.AddWithValue("@estensore", (object)estensore ?? DBNull.Value);
+                        command.Parameters.AddWithValue("@predefinitoEstensore", (object)Ckest ?? DBNull.Value);
+                        command.Parameters.AddWithValue("@cdr", (object)cdr ?? DBNull.Value);
+
+                        command.Parameters.AddWithValue("@predefinitoCdr", (object)CkCdr ?? DBNull.Value);
+                        //command.CommandText = sql_Upd;
+                    }
+                        try
+                        {
+                             command.CommandText = sql_Upd;
+                            res = command.ExecuteNonQuery();
+                        }
+
+                        catch (Exception ex)
+                        {
+
+                            if (!File.Exists(LogFile))
+                            {
+                                using (StreamWriter sw = File.CreateText(LogFile)) { }
+                            }
+
+                            using (StreamWriter sw = File.AppendText(LogFile))
+                            {
+                                sw.WriteLine("Errore: " + ex.Message + @" - Errore in update Firme");
+                                sw.Close();
+                            }
+
+                            resp = false;
+
+
+                        }
+                    conn.Close();
+                    conn.Dispose();
+                    return resp;
+                }
+            }
+            catch (Exception)
+            {
+                // ScriviLog(ex.Message);
+                resp = false;
+            }
+
+            return resp;
+
+        }
+        //F 19/12/26 Firma
         public Boolean UpdAbilitaOperatore(string matricola, Boolean abilitato)
         {
             bool resp = true;

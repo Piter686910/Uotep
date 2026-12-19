@@ -45,8 +45,8 @@
                     <%--<p class="text-center lead">ESTRAZIONE STATISTICHE</p>
                     <p class="text-center lead">Inserendo solo l'anno di riferimento si estraggono gli obiettivi raggiunti</p>--%>
                     <div class="dashboard-header">
-                        <h1><span class="fa-solid fa-gear fa-spin"></span> ESTRAZIONE STATISTICHE</h1>
-                         <H2 class="text-center lead">Inserendo solo l'anno di riferimento si estraggono gli obiettivi raggiunti</H2>
+                        <h1><span class="fa-solid fa-gear fa-spin"></span>ESTRAZIONE STATISTICHE</h1>
+                        <h2 class="text-center lead">Inserendo solo l'anno di riferimento si estraggono gli obiettivi raggiunti</h2>
                     </div>
                 </div>
 
@@ -769,9 +769,40 @@
                 <asp:BoundField DataField="rapp_contr_cantieri_seq" HeaderText="Cantieri Seq." ItemStyle-HorizontalAlign="Right" HeaderStyle-HorizontalAlign="Justify" />
                 <asp:BoundField DataField="rapp_numEsposti" HeaderText="Esposti Evasi" ItemStyle-HorizontalAlign="Right" HeaderStyle-HorizontalAlign="Justify" />
                 <asp:BoundField DataField="rapp_censimento_all_pubb" HeaderText="Cens. All. Pubb." ItemStyle-HorizontalAlign="Right" HeaderStyle-HorizontalAlign="Justify" />
-                <asp:BoundField DataField="rapp_contr_occ_abitativo" HeaderText="Occ. Uso Abit" ItemStyle-HorizontalAlign="Right" HeaderStyle-HorizontalAlign="Justify" />
-                <asp:BoundField DataField="rapp_contr_occ_no_abitativo" HeaderText="Occ. Uso Non Abit" ItemStyle-HorizontalAlign="Right" HeaderStyle-HorizontalAlign="Justify" />
-                <asp:BoundField DataField="rapp_NumcontrNatoDaAcc" HeaderText="Acc. Rich. Da Altri" ItemStyle-HorizontalAlign="Right" HeaderStyle-HorizontalAlign="Justify" />
+
+                <asp:TemplateField HeaderText="Occ. Uso Abit" ItemStyle-HorizontalAlign="Right" HeaderStyle-HorizontalAlign="Justify">
+                    <HeaderTemplate>
+                        <span title="Occupazione Uso Abitativo">Occ. Uso Abit</span>
+                    </HeaderTemplate>
+                    <ItemTemplate>
+                        <asp:Label ID="lblOccAbit" runat="server"
+                            Text='<%# Eval("rapp_contr_occ_abitativo") %>'
+                            ToolTip='<%# "Valore: " + Eval("rapp_contr_occ_abitativo") %>' />
+                    </ItemTemplate>
+                </asp:TemplateField>
+
+                <asp:TemplateField HeaderText="Occ. Uso Non Abit" ItemStyle-HorizontalAlign="Right" HeaderStyle-HorizontalAlign="Justify">
+                    <HeaderTemplate>
+                        <span title="Occupazione Uso Non Abitativo">Occ. Uso No Abit</span>
+                    </HeaderTemplate>
+                    <ItemTemplate>
+                        <asp:Label ID="lblOccNoAbit" runat="server"
+                            Text='<%# Eval("rapp_contr_occ_no_abitativo") %>'
+                            ToolTip='<%# "Valore: " + Eval("rapp_contr_occ_no_abitativo") %>' />
+                    </ItemTemplate>
+                </asp:TemplateField>
+
+
+                <asp:TemplateField HeaderText="Acc. Rich. Da Altri" ItemStyle-HorizontalAlign="Right" HeaderStyle-HorizontalAlign="Justify">
+                    <HeaderTemplate>
+                        <span title="Accertamenti Richiesti Da Altri Enti">Acc. Rich. Da Altri</span>
+                    </HeaderTemplate>
+                    <ItemTemplate>
+                        <asp:Label ID="lblRichAltri" runat="server"
+                            Text='<%# Eval("rapp_NumcontrNatoDaAcc") %>'
+                            ToolTip='<%# "Valore: " + Eval("rapp_NumcontrNatoDaAcc") %>' />
+                    </ItemTemplate>
+                </asp:TemplateField>
             </Columns>
         </asp:GridView>
 
@@ -793,14 +824,75 @@
                 <asp:BoundField DataField="contcantseq" HeaderText="Cantieri Seq." ItemStyle-HorizontalAlign="Right" />
                 <asp:BoundField DataField="contr_esposti" HeaderText="Esposti Evasi" ItemStyle-HorizontalAlign="Right" />
                 <asp:BoundField DataField="cens_allogg_pubb" HeaderText="Cens.m All. Pubb." ItemStyle-HorizontalAlign="Right" />
-                <asp:BoundField DataField="occ_prop_com_abit" HeaderText="Occ. Uso Abit" ItemStyle-HorizontalAlign="Right" />
-                <asp:BoundField DataField="occ_prop_com_no_abit" HeaderText="Occ. Uso Non Abit" ItemStyle-HorizontalAlign="Right" />
-                <asp:BoundField DataField="contr_nati_da_accer_richiesti" HeaderText="Acc. Rich. Da Altri" ItemStyle-HorizontalAlign="Right" />
+
+
+                <asp:TemplateField HeaderText="Occ. Uso Abit" ItemStyle-HorizontalAlign="Right" HeaderStyle-HorizontalAlign="Justify">
+                    <HeaderTemplate>
+                        <span title="Occupazione Uso Abitativo">Occ. Uso Abit</span>
+                    </HeaderTemplate>
+                    <ItemTemplate>
+                        <asp:Label ID="lblOccAbit" runat="server"
+                            Text='<%# Eval("occ_prop_com_abit") %>'
+                            ToolTip='<%# "Valore: " + Eval("occ_prop_com_abit") %>' />
+                    </ItemTemplate>
+                </asp:TemplateField>
+
+                <asp:TemplateField HeaderText="Occ. Uso Non Abit" ItemStyle-HorizontalAlign="Right" HeaderStyle-HorizontalAlign="Justify">
+                    <HeaderTemplate>
+                        <span title="Occupazione Uso Non Abitativo">Occ. Uso No Abit</span>
+                    </HeaderTemplate>
+                    <ItemTemplate>
+                        <asp:Label ID="lblOccNoAbit" runat="server"
+                            Text='<%# Eval("occ_prop_com_no_abit") %>'
+                            ToolTip='<%# "Valore: " + Eval("occ_prop_com_no_abit") %>' />
+                    </ItemTemplate>
+                </asp:TemplateField>
+
+
+                <asp:TemplateField HeaderText="Acc. Rich. Da Altri" ItemStyle-HorizontalAlign="Right" HeaderStyle-HorizontalAlign="Justify">
+                    <HeaderTemplate>
+                        <span title="Accertamenti Richiesti Da Altri Enti">Acc. Rich. Da Altri</span>
+                    </HeaderTemplate>
+                    <ItemTemplate>
+                        <asp:Label ID="lblRichAltri" runat="server"
+                            Text='<%# Eval("contr_nati_da_accer_richiesti") %>'
+                            ToolTip='<%# "Valore: " + Eval("contr_nati_da_accer_richiesti") %>' />
+                    </ItemTemplate>
+                </asp:TemplateField>
+
+
 
             </Columns>
         </asp:GridView>
 
     </div>
+
+
+    <%--F 16/12/26 verifiche occupazionali --%>
+    <div id="DivInputVerifiche" runat="server" class="form-group" visible="false">
+        <span title="Totale Richieste Verifiche"></span>
+        <div class="container">
+            <div class="row align-items-end">
+                <div class="col-md-4">
+                    <div class="form-group">
+                        <label for="txtUsoAbit">Richieste Verifiche Occupazione Uso Abitativo</label>
+                        <asp:TextBox ID="txtUsoAbit" runat="server" CssClass="form-control" Width="110px" Enabled="false" />
+                    </div>
+                </div>
+                <div class="col-md-4">
+                    <div class="form-group">
+                        <label for="txtUsoNoAbit">Richieste Verifiche Occupazione Uso Non Abitativo</label>
+                        <asp:TextBox ID="txtUsoNoAbit" runat="server" CssClass="form-control" Width="110px" Enabled="false" />
+                    </div>
+                </div>
+
+
+            </div>
+        </div>
+    </div>
+    <%--F 16/12/26 verifiche occupazionali --%>
+
+
     <%-- Modale ricerca scheda --%>
     <div class="modal fade" id="ModalRicerca" tabindex="-1" aria-labelledby="modalLabel" aria-hidden="true">
         <div class="modal-dialog">
@@ -875,7 +967,7 @@
                     </div>
                 </div>
                 <asp:HiddenField ID="HfIdScheda" runat="server" />
-                 <asp:HiddenField ID="HfParametroRicerca" runat="server" />
+                <asp:HiddenField ID="HfParametroRicerca" runat="server" />
                 <div class="modal-footer">
                     <!-- Bottone per avviare la ricerca -->
                     <%--<asp:Button ID="btRicScheda" runat="server" CssClass="btn btn-primary" Text="Cerca" OnClick="btRicScheda_Click" />--%>

@@ -211,7 +211,7 @@
                             </HeaderTemplate>
                             <ItemTemplate><%# Eval("Targa") %></ItemTemplate>
                             <EditItemTemplate>
-                                <asp:TextBox ID="txtTargaMod" runat="server" Text='<%# Bind("Targa") %>' CssClass="form-control input-sm" Enabled="false" ></asp:TextBox>
+                                <asp:TextBox ID="txtTargaMod" runat="server" Text='<%# Bind("Targa") %>' CssClass="form-control input-sm" Enabled="false"></asp:TextBox>
                             </EditItemTemplate>
                         </asp:TemplateField>
 
@@ -361,6 +361,51 @@
                 </div>
                 <div class="modal-footer">
                     <asp:Button ID="btChiudiAvvertenze" runat="server" class="btn btn-secondary" Text="Chiudi" OnClick="btChiudiAvvertenze_Click" />
+                </div>
+            </div>
+        </div>
+    </div>
+
+    <%-- Modale Firma --%>
+    <div class="modal fade" id="ModalFirma" tabindex="-1" role="dialog" aria-hidden="true">
+        <div class="modal-dialog modal-dialog-centered">
+            <div class="modal-content">
+                <div class="modal-header bg-warning">
+                    <h5 class="modal-title fw-bold">COMPILA IL MODULO</h5>
+                </div>
+
+                <div class="modal-body text-start">
+
+                    <!-- Estensore (allineato a Protocollo) + Ricordami accanto al TextBox -->
+                    <div class="row g-3 mb-3">
+                        <div class="col-md-7">
+                            <label for="<%= txtEstensore.ClientID %>" class="form-label">Estensore</label>
+                            <div class="d-flex align-items-center gap-2">
+                                <asp:TextBox ID="txtEstensore" runat="server" CssClass="form-control"></asp:TextBox>
+                                <div class="form-check text-nowrap mb-0">
+                                    <asp:CheckBox ID="ckRicordaEstensore" runat="server" Text="Ricordami" CssClass="form-check-input" />
+                                </div>
+                            </div>
+                        </div>
+                    </div>
+
+                    <!-- Comandante di Reparto (allineato a Protocollo) + Ricordami accanto al TextBox -->
+                    <div class="row g-3">
+                        <div class="col-md-7">
+                            <label for="<%= txtCDR.ClientID %>" class="form-label">Comandante di Reparto</label>
+                            <div class="d-flex align-items-center gap-2">
+                                <asp:TextBox ID="txtCDR" runat="server" CssClass="form-control"></asp:TextBox>
+                                <div class="form-check text-nowrap mb-0">
+                                    <asp:CheckBox ID="CkRicordaCdr" runat="server" Text="Ricordami" CssClass="form-check-input" />
+                                </div>
+                            </div>
+                        </div>
+                    </div>
+                </div>
+
+                <div class="modal-footer">
+                    <asp:Button ID="Button1" runat="server" CssClass="btn btn-secondary" Text="Chiudi" OnClick="btChiudiAvvertenzeFirma_Click" />
+                    <asp:Button ID="btContinua" runat="server" CssClass="btn btn-primary" Text="Continua" OnClick="btContinua_Click" />
                 </div>
             </div>
         </div>

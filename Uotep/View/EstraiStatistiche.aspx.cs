@@ -191,7 +191,15 @@ namespace Uotep
             Manager mn = new Manager();
             DataTable dt = new DataTable();
             DataTable ob = new DataTable();
+            DataTable verifiche = new DataTable();
             int anno = System.Convert.ToInt32(txtAnno.Text.Trim());
+            //I 16/12/26 verifiche occupazionali
+            DivInputVerifiche.Visible = true;
+            verifiche = mn.getVerificheOccupazionali(anno, "VERIFICA OCCUPAZIONALE USO ABITATIVO");
+            txtUsoAbit.Text=verifiche.Rows[0]["totale"].ToString();
+            verifiche = mn.getVerificheOccupazionali(anno, "VERIFICA OCCUPAZIONALE USO NON ABITATIVO");
+            txtUsoNoAbit.Text = verifiche.Rows[0]["totale"].ToString();
+            //F 16/12/26 verifiche occupazionali
             if (String.IsNullOrEmpty(txtMese.Text.Trim()))
             {
                 dt = mn.GetStatisticheAnnuali(anno);
@@ -220,6 +228,9 @@ namespace Uotep
                     divDettagli.Visible = true;
                     DivAnnuale.Visible = false;
                     DivObiettivi.Visible = false;
+                    //I 16/12/26 verifiche occupazionali
+                    DivInputVerifiche.Visible = false;
+                    //F 16/12/26 verifiche occupazionali
                     FillScheda(dt);
                 }
             }

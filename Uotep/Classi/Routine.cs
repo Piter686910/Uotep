@@ -2204,7 +2204,7 @@ namespace Uotep.Classi
         /// </summary>
         /// <param name="inv"></param>
         /// <exception cref="Exception"></exception>
-        public void CreaPdfInventario(DataTable inv, string anno, string protocollo, string data, string protocolloRiscontro, string dataRiscontro, DataTable listaHardware)
+        public void CreaPdfInventario(DataTable inv, string anno, string protocollo, string data, string protocolloRiscontro, string dataRiscontro, DataTable listaHardware, string estensore, string cdr)
         {
 
             var assembly = Assembly.GetExecutingAssembly();
@@ -2466,14 +2466,14 @@ namespace Uotep.Classi
 
                                     // 2. Cella di sinistra (Estensore)
                                     Cell leftCell = new Cell()
-                                        .Add(new Paragraph("Estensore: Cap. Scafaro G.").SetFontSize(8))
+                                        .Add(new Paragraph("Estensore:\n" + estensore).SetFontSize(8))
                                         .SetTextAlignment(TextAlignment.LEFT)
 
                                         .SetBorder(null);
 
                                     // 3. Cella di destra (Comandante)
                                     Cell rightCell = new Cell()
-                                        .Add(new Paragraph("Il Comandante di Reparto").SetFontSize(9))
+                                        .Add(new Paragraph("Il Comandante di Reparto:\n" + cdr).SetFontSize(9))
                                         .SetTextAlignment(TextAlignment.RIGHT)
                                         .SetBorder(null);
 
@@ -2505,7 +2505,7 @@ namespace Uotep.Classi
                 }
             }
         }
-        public void CreaPdfSchedaCarburante(DataTable schede)
+        public void CreaPdfSchedaCarburante(DataTable schede,string estensore, string cdr)
         {
             // Usa il namespace corretto per la risorsa
             var assembly = Assembly.GetExecutingAssembly();
@@ -2555,12 +2555,12 @@ namespace Uotep.Classi
                                         .SetTextAlignment(TextAlignment.LEFT)
                                         .SetFontSize(10));
 
-                                    document.Add(new Paragraph("Estensore : Cap. Scafaro G.")
+                                    document.Add(new Paragraph("Estensore :\n" + estensore)
                                         .SetFixedPosition(72, 150, 300)
                                         .SetTextAlignment(TextAlignment.LEFT)
                                         .SetFontSize(8));
 
-                                    document.Add(new Paragraph("p. Il comandante di Reparto\n S.Ten. Pagano Vincenzo\nCap. Scafaro Giovanni")
+                                    document.Add(new Paragraph("p. Il comandante di Reparto\n" + cdr )
                                         .SetFixedPosition(360, 150, 300)
                                         .SetTextAlignment(TextAlignment.LEFT)
                                         .SetFontSize(10));
@@ -2655,7 +2655,7 @@ namespace Uotep.Classi
                                     // Firma
                                     float signatureTextY = 80;
                                     float signatureLineY = 60;
-                                    document.Add(new Paragraph("Il Comandante di Reparto").SetFixedPosition(leftMargin, signatureTextY, usableWidth).SetTextAlignment(TextAlignment.RIGHT));
+                                    document.Add(new Paragraph("Il Comandante di Reparto\n" + cdr).SetFixedPosition(leftMargin, signatureTextY, usableWidth).SetTextAlignment(TextAlignment.RIGHT));
                                     document.Add(new Paragraph("_______________________").SetFixedPosition(leftMargin, signatureLineY, usableWidth).SetTextAlignment(TextAlignment.RIGHT));
                                 } // Il blocco 'using document' finisce qui, chiudendo il documento UNA SOLA VOLTA.
                             }

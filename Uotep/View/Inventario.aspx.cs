@@ -204,12 +204,25 @@ namespace Uotep
             txtProtocollo.Text = string.Empty;
             txtProtocolloRiscontro.Text = string.Empty;
             txtDataProtRiscontro.Text = string.Empty;
+            //I 19/12/26 Firme
+            txtEstensore.Text = string.Empty;
+            txtCDR.Text = string.Empty;
+            CkRicordaCdr.Checked = false;
+            ckRicordaEstensore.Checked = false;
+            //F 19/12/26 Firme
         }
 
 
 
         protected void apripopup_Click(object sender, EventArgs e)
         {
+            Manager mn = new Manager();
+            DataTable firme = mn.GetFirme();
+            if (firme.Rows.Count > 0)
+            {
+                txtEstensore.Text = firme.Rows[0]["estensore"].ToString();
+                txtCDR.Text = firme.Rows[0]["cdr"].ToString();
+            }
             ScriptManager.RegisterStartupScript(this, GetType(), "ShowPopup", "$('#ModalProtocollo').modal('show');", true);
         }
 
@@ -251,6 +264,10 @@ namespace Uotep
             string data = txtDataProt.Text;
             string protocolloRiscontro = txtProtocolloRiscontro.Text;
             string dataRiscontro = txtDataProtRiscontro.Text;
+            //I 19/12/26 Firme
+            string estensore = txtEstensore.Text;
+            string cdr = txtCDR.Text;
+            //F 19/12/26 Firme
             Manager mn = new Manager();
             DataTable listaInventario = new DataTable();
             DataTable listaHardware = new DataTable();
@@ -296,8 +313,8 @@ namespace Uotep
             string anno = DateTime.Now.ToString("yyyy");
             Routine stampa = new Routine();
             Session.Remove("ListFiltrataInventario");
-
-            stampa.CreaPdfInventario(datiOrdinati, anno, protocollo, data, protocolloRiscontro, dataRiscontro, listaHardware);
+            bool resp = mn.UpdFirme(txtCDR.Text, txtEstensore.Text, CkRicordaCdr.Checked, ckRicordaEstensore.Checked);
+            stampa.CreaPdfInventario(datiOrdinati, anno, protocollo, data, protocolloRiscontro, dataRiscontro, listaHardware,estensore,cdr);
 
         }
 

@@ -627,6 +627,33 @@ namespace Uotep
         protected global::System.Web.UI.WebControls.GridView GvObiettivi;
 
         /// <summary>
+        /// Controllo DivInputVerifiche.
+        /// </summary>
+        /// <remarks>
+        /// Campo generato automaticamente.
+        /// Per la modifica, spostare la dichiarazione di campo dal file di progettazione al file code-behind.
+        /// </remarks>
+        protected global::System.Web.UI.HtmlControls.HtmlGenericControl DivInputVerifiche;
+
+        /// <summary>
+        /// Controllo txtUsoAbit.
+        /// </summary>
+        /// <remarks>
+        /// Campo generato automaticamente.
+        /// Per la modifica, spostare la dichiarazione di campo dal file di progettazione al file code-behind.
+        /// </remarks>
+        protected global::System.Web.UI.WebControls.TextBox txtUsoAbit;
+
+        /// <summary>
+        /// Controllo txtUsoNoAbit.
+        /// </summary>
+        /// <remarks>
+        /// Campo generato automaticamente.
+        /// Per la modifica, spostare la dichiarazione di campo dal file di progettazione al file code-behind.
+        /// </remarks>
+        protected global::System.Web.UI.WebControls.TextBox txtUsoNoAbit;
+
+        /// <summary>
         /// Controllo GVRicercaScheda.
         /// </summary>
         /// <remarks>
