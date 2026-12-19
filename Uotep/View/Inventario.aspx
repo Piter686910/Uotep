@@ -461,25 +461,69 @@
     </div>
 
     <div class="modal fade" id="ModalProtocollo" tabindex="-1" role="dialog" aria-hidden="true">
-        <div class="modal-dialog">
-            <div class="modal-content">
-                <div class="modal-header bg-warning">
-                    <h5 class="modal-title">AVVISO</h5>
+    <div class="modal-dialog modal-dialog-centered">
+        <div class="modal-content">
+            <div class="modal-header bg-warning">
+                <h5 class="modal-title fw-bold">COMPILA IL MODULO</h5>
+            </div>
+
+            <div class="modal-body text-start">
+                <!-- Protocollo Uscita + Data -->
+                <div class="row g-3 mb-3">
+                    <div class="col-md-7">
+                        <label for="<%= txtProtocollo.ClientID %>" class="form-label">Protocollo Uscita</label>
+                        <asp:TextBox ID="txtProtocollo" runat="server" CssClass="form-control"></asp:TextBox>
+                    </div>
+                    <div class="col-md-5">
+                        <label for="<%= txtDataProt.ClientID %>" class="form-label">Del</label>
+                        <asp:TextBox ID="txtDataProt" runat="server" CssClass="form-control data-auto"></asp:TextBox>
+                    </div>
                 </div>
-                <div class="modal-body text-center">
-                    <label for="txtProtocollo">Protocollo Uscita</label>
-                    <asp:TextBox ID="txtProtocollo" runat="server" CssClass="form-group"></asp:TextBox>
-                    <label for="txtDataProt">Del</label>
-                    <asp:TextBox ID="txtDataProt" runat="server" CssClass="form-group data-auto"></asp:TextBox>
-                    <label for="txtProtocolloRiscontro">Protocollo Riscontro</label>
-                    <asp:TextBox ID="txtProtocolloRiscontro" runat="server" CssClass="form-group"></asp:TextBox>
-                    <label for="txtDataProtRiscontro">Del</label>
-                    <asp:TextBox ID="txtDataProtRiscontro" runat="server" CssClass="form-group data-auto"></asp:TextBox>
+
+                <!-- Protocollo Riscontro + Data -->
+                <div class="row g-3 mb-3">
+                    <div class="col-md-7">
+                        <label for="<%= txtProtocolloRiscontro.ClientID %>" class="form-label">Protocollo Riscontro</label>
+                        <asp:TextBox ID="txtProtocolloRiscontro" runat="server" CssClass="form-control"></asp:TextBox>
+                    </div>
+                    <div class="col-md-5">
+                        <label for="<%= txtDataProtRiscontro.ClientID %>" class="form-label">Del</label>
+                        <asp:TextBox ID="txtDataProtRiscontro" runat="server" CssClass="form-control data-auto"></asp:TextBox>
+                    </div>
                 </div>
-                <div class="modal-footer">
-                    <asp:Button ID="btChiudiAvvertenze" runat="server" class="btn btn-secondary" Text="Chiudi" OnClick="btChiudiAvvertenze_Click" />
-                    <asp:Button ID="btContinua" runat="server" class="btn btn-secondary" Text="Continua" OnClick="btContinua_Click" />
+
+                <hr class="my-3" />
+
+                <!-- Estensore (allineato a Protocollo) + Ricordami accanto al TextBox -->
+                <div class="row g-3 mb-3">
+                    <div class="col-md-7">
+                        <label for="<%= txtEstensore.ClientID %>" class="form-label">Estensore</label>
+                        <div class="d-flex align-items-center gap-2">
+                            <asp:TextBox ID="txtEstensore" runat="server" CssClass="form-control"></asp:TextBox>
+                            <div class="form-check text-nowrap mb-0">
+                                <asp:CheckBox ID="ckRicordaEstensore" runat="server" Text="Ricordami" CssClass="form-check-input" />
+                            </div>
+                        </div>
+                    </div>
                 </div>
+
+                <!-- Comandante di Reparto (allineato a Protocollo) + Ricordami accanto al TextBox -->
+                <div class="row g-3">
+                    <div class="col-md-7">
+                        <label for="<%= txtCDR.ClientID %>" class="form-label">Comandante di Reparto</label>
+                        <div class="d-flex align-items-center gap-2">
+                            <asp:TextBox ID="txtCDR" runat="server" CssClass="form-control"></asp:TextBox>
+                            <div class="form-check text-nowrap mb-0">
+                                <asp:CheckBox ID="CkRicordaCdr" runat="server" Text="Ricordami" CssClass="form-check-input" />
+                            </div>
+                        </div>
+                    </div>
+                </div>
+            </div>
+
+            <div class="modal-footer">
+                <asp:Button ID="btChiudiAvvertenze" runat="server" CssClass="btn btn-secondary" Text="Chiudi" OnClick="btChiudiAvvertenze_Click" />
+                <asp:Button ID="btContinua" runat="server" CssClass="btn btn-primary" Text="Continua" OnClick="btContinua_Click" />
             </div>
         </div>
     </div>

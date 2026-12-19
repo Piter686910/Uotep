@@ -368,7 +368,7 @@ namespace Uotep.Classi
                     using (SqlCommand cmd = new SqlCommand(sql, conn))
                     {
                         // Passaggio sicuro del parametro per evitare SQL Injection
-                        cmd.Parameters.Add("@user", SqlDbType.NChar,10).Value= user;
+                        cmd.Parameters.Add("@user", SqlDbType.NChar, 10).Value = user;
                         conn.Open();
                         // Se usi un SqlDataAdapter per riempire la tabella direttamente con il comando:
                         using (SqlDataAdapter da = new SqlDataAdapter(cmd))
@@ -440,11 +440,11 @@ namespace Uotep.Classi
                         cmd.Parameters.Add("@passw", SqlDbType.VarChar, -1).Value = passw;
                         cmd.Parameters.Add("@user", SqlDbType.NChar, 10).Value = user;
                         conn.Open();
-                            // Se usi un SqlDataAdapter per riempire la tabella direttamente con il comando:
-                            using (SqlDataAdapter da = new SqlDataAdapter(cmd))
-                            {
-                                da.Fill(tb);
-                            }
+                        // Se usi un SqlDataAdapter per riempire la tabella direttamente con il comando:
+                        using (SqlDataAdapter da = new SqlDataAdapter(cmd))
+                        {
+                            da.Fill(tb);
+                        }
                     }
 
                     return tb; //= FillTable(sql, conn, out msg);
@@ -603,7 +603,7 @@ WHERE codep = @codep";
                 using (SqlCommand cmd = new SqlCommand(query, conn))
                 {
                     // Passaggio sicuro del parametro per evitare SQL Injection
-                    cmd.Parameters.Add("@codep", SqlDbType.VarChar,10).Value= codep;
+                    cmd.Parameters.Add("@codep", SqlDbType.VarChar, 10).Value = codep;
 
                     try
                     {
@@ -2275,6 +2275,22 @@ ORDER BY LOGS.[Data Accesso] DESC";
                 return tb = FillTable(sql, conn, out msg);
             }
         }
+        //I 19/12/26 Firma
+        public DataTable GetFirme()
+        {
+            string sql = string.Empty;
+            DataTable tb = new DataTable();
+
+
+            sql = "SELECT * FROM firme ";
+
+            using (SqlConnection conn = new SqlConnection(ConnString))
+            {
+                return tb = FillTable(sql, conn, out msg);
+            }
+        }
+
+        //F 19/12/26 Firma
         public DataTable getAutoById(int id)
         {
             string sql = string.Empty;
@@ -8358,6 +8374,112 @@ ORDER BY LOGS.[Data Accesso] DESC";
             return resp;
 
         }
+        //I 19/12/26 Firma
+        public Boolean UpdFirme(string cdr, string estensore, bool CkCdr, bool Ckest)
+        {
+            bool resp = true;
+
+            string sql_Upd = String.Empty;
+            int res = 0;
+            try
+            {
+
+                //sql_Upd = "update firme set cdr = @cdr , estensore = @estensore, predefinitoEstensore=@predefinitoEstensore, predefinitoCdr =@predefinitoCdr ";
+
+                using (SqlConnection conn = new SqlConnection(ConnString))
+                {
+                    conn.Open();
+                    SqlCommand command = conn.CreateCommand();
+                    if (Ckest == true && CkCdr == false)
+                    {
+
+                        sql_Upd = "IF EXISTS (SELECT 1 FROM firme  ) " +
+     "BEGIN " +
+         "update firme set estensore = @estensore, predefinitoEstensore=@predefinitoEstensore " +
+     "END " +
+     "ELSE " +
+     "BEGIN " +
+         "INSERT INTO firme (estensore, predefinitoEstensore) " +
+         "VALUES (@estensore, @predefinitoEstensore); " +
+     "END";
+                        command.Parameters.Add("@estensore", SqlDbType.VarChar, 50).Value = string.IsNullOrWhiteSpace(estensore) ? (object)DBNull.Value : estensore.Trim();
+                        command.Parameters.Add("@predefinitoEstensore", SqlDbType.Bit).Value = Ckest;
+                        //command.CommandText = sql_Upd;
+                    }
+                    if (CkCdr == true && Ckest == false)
+                    {
+                        sql_Upd = "IF EXISTS (SELECT 1 FROM firme  ) " +
+                           "BEGIN " +
+                               "update firme set cdr = @cdr, predefinitoCdr=@predefinitoCdr " +
+                           "END " +
+                           "ELSE " +
+                           "BEGIN " +
+                               "INSERT INTO firme (cdr,  predefinitoCdr) " +
+                               "VALUES (@cdr, @predefinitoCdr); " +
+                           "END";
+
+
+                        command.Parameters.Add("@cdr", SqlDbType.VarChar, 50).Value = string.IsNullOrWhiteSpace(cdr) ? (object)DBNull.Value : cdr.Trim();
+                        command.Parameters.Add("@predefinitoCdr", SqlDbType.Bit).Value = CkCdr;
+                        //command.CommandText = sql_Upd;
+                    }
+                    else if (Ckest == true && CkCdr == true)
+                    {
+                        sql_Upd = "IF EXISTS (SELECT 1 FROM firme  ) " +
+    "BEGIN " +
+        "update firme set estensore = @estensore, predefinitoEstensore=@predefinitoEstensore, cdr = @cdr, predefinitoCdr=@predefinitoCdr " +
+    "END " +
+    "ELSE " +
+    "BEGIN " +
+        "INSERT INTO firme (estensore, cdr, predefinitoEstensore, predefinitoCdr) " +
+        "VALUES (@estensore, @cdr, @predefinitoEstensore, @predefinitoCdr); " +
+    "END";
+                        command.Parameters.Add("@estensore", SqlDbType.VarChar, 50).Value =string.IsNullOrWhiteSpace(estensore) ? (object)DBNull.Value : estensore.Trim();
+                        command.Parameters.Add("@cdr", SqlDbType.VarChar, 50).Value = string.IsNullOrWhiteSpace(cdr) ? (object)DBNull.Value : cdr.Trim();
+                        command.Parameters.Add("@predefinitoEstensore", SqlDbType.Bit).Value = Ckest;
+                        command.Parameters.Add("@predefinitoCdr", SqlDbType.Bit).Value = CkCdr;
+                    }
+                    try
+                    {
+                        command.CommandText = sql_Upd;
+                        res = command.ExecuteNonQuery();
+                    }
+
+                    catch (Exception ex)
+                    {
+
+                        if (!File.Exists(LogFile))
+                        {
+                            using (StreamWriter sw = File.CreateText(LogFile)) { }
+                        }
+
+                        using (StreamWriter sw = File.AppendText(LogFile))
+                        {
+                            sw.WriteLine("Errore: " + ex.Message + @" - Errore in update Firme");
+                            sw.Close();
+                        }
+
+                        resp = false;
+
+
+                    }
+                    conn.Close();
+                    conn.Dispose();
+                    return resp;
+                }
+            }
+            catch (Exception)
+            {
+                // ScriviLog(ex.Message);
+                resp = false;
+            }
+
+            return resp;
+
+        }
+
+
+        //F 19/12/26 Firma
         public Boolean UpdGestionePratica(int idFascicolo, GestionePratiche pr)
         {
             bool resp = true;

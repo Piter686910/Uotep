@@ -438,6 +438,42 @@ namespace Uotep
         protected global::System.Web.UI.WebControls.TextBox txtDataProtRiscontro;
 
         /// <summary>
+        /// Controllo txtEstensore.
+        /// </summary>
+        /// <remarks>
+        /// Campo generato automaticamente.
+        /// Per la modifica, spostare la dichiarazione di campo dal file di progettazione al file code-behind.
+        /// </remarks>
+        protected global::System.Web.UI.WebControls.TextBox txtEstensore;
+
+        /// <summary>
+        /// Controllo ckRicordaEstensore.
+        /// </summary>
+        /// <remarks>
+        /// Campo generato automaticamente.
+        /// Per la modifica, spostare la dichiarazione di campo dal file di progettazione al file code-behind.
+        /// </remarks>
+        protected global::System.Web.UI.WebControls.CheckBox ckRicordaEstensore;
+
+        /// <summary>
+        /// Controllo txtCDR.
+        /// </summary>
+        /// <remarks>
+        /// Campo generato automaticamente.
+        /// Per la modifica, spostare la dichiarazione di campo dal file di progettazione al file code-behind.
+        /// </remarks>
+        protected global::System.Web.UI.WebControls.TextBox txtCDR;
+
+        /// <summary>
+        /// Controllo CkRicordaCdr.
+        /// </summary>
+        /// <remarks>
+        /// Campo generato automaticamente.
+        /// Per la modifica, spostare la dichiarazione di campo dal file di progettazione al file code-behind.
+        /// </remarks>
+        protected global::System.Web.UI.WebControls.CheckBox CkRicordaCdr;
+
+        /// <summary>
         /// Controllo btChiudiAvvertenze.
         /// </summary>
         /// <remarks>

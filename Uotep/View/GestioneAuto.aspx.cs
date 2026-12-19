@@ -216,7 +216,12 @@ namespace Uotep
             txtIndirizzo.Text = string.Empty;
             txtAutista.Text = string.Empty;
             DdlSigla.ClearSelection();
-
+            //I 19/12/26 Firme
+            txtEstensore.Text = string.Empty;
+            txtCDR.Text = string.Empty;
+            CkRicordaCdr.Checked = false;
+            ckRicordaEstensore.Checked = false;
+            //F 19/12/26 Firme
 
         }
 
@@ -310,8 +315,16 @@ namespace Uotep
 
         }
 
+        //I 19/12/26 Firme
         protected void btStampa_Click(object sender, EventArgs e)
         {
+            apripopupFirma_Click(sender, e);
+
+        }
+        protected void btContinua_Click(object sender, EventArgs e)
+        {
+            string estensore = txtEstensore.Text;
+            string cdr = txtCDR.Text;
             Manager mn = new Manager();
             DataTable scheda = mn.getListAuto(txtMese.Text, Convert.ToInt32(txtAnno.Text));
             // Ordina i dati per Sigla (numerica) e poi per Data (più recente prima)
@@ -326,9 +339,11 @@ namespace Uotep
             .CopyToDataTable();
 
             Routine stampa = new Routine();
-            stampa.CreaPdfSchedaCarburante(datiOrdinati);
-            // stampa.CreaPdfLetteraAccompagnamento(scheda, PathLetteraAccompagnamento, "LetteraAccompagnamento.pdf");
+            bool resp = mn.UpdFirme(txtCDR.Text, txtEstensore.Text, CkRicordaCdr.Checked, ckRicordaEstensore.Checked);
+            stampa.CreaPdfSchedaCarburante(datiOrdinati, estensore, cdr);
+
         }
+        //I 19/12/26 Firme
 
         protected void DdlSigla_SelectedIndexChanged1(object sender, EventArgs e)
         {
@@ -828,5 +843,28 @@ namespace Uotep
 
             }
         }
+        //I 19/12/26 Firme
+        protected void btChiudiAvvertenzeFirma_Click(object sender, EventArgs e)
+        {
+            ScriptManager.RegisterStartupScript(this, GetType(), "ClosePopup", "var modal = bootstrap.Modal.getInstance(document.getElementById('ModalProtocollo')); modal.hide();", true);
+            txtEstensore.Text = string.Empty;
+            txtCDR.Text = string.Empty;
+            ckRicordaEstensore.Checked = false;
+            CkRicordaCdr.Checked = false;
+
+        }
+        protected void apripopupFirma_Click(object sender, EventArgs e)
+        {
+            Manager mn = new Manager();
+            DataTable firme = mn.GetFirme();
+            if (firme.Rows.Count > 0)
+            {
+                txtEstensore.Text = firme.Rows[0]["estensore"].ToString();
+                txtCDR.Text = firme.Rows[0]["cdr"].ToString();
+            }
+
+            ScriptManager.RegisterStartupScript(this, GetType(), "ShowPopup", "$('#ModalFirma').modal('show');", true);
+        }
+        //F 19/12/26 Firme
     }
 }
