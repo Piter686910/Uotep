@@ -7604,54 +7604,77 @@ ORDER BY LOGS.[Data Accesso] DESC";
                     SqlCommand command = conn.CreateCommand();
                     if (Ckest == true && CkCdr == false)
                     {
-                        sql_Upd = "update firme set estensore = @estensore, predefinitoEstensore=@predefinitoEstensore";
-                        command.Parameters.AddWithValue("@estensore", (object)estensore ?? DBNull.Value);
-                        command.Parameters.AddWithValue("@predefinitoEstensore", (object)Ckest ?? DBNull.Value);
+
+                        sql_Upd = "IF EXISTS (SELECT 1 FROM firme  ) " +
+     "BEGIN " +
+         "update firme set estensore = @estensore, predefinitoEstensore=@predefinitoEstensore " +
+     "END " +
+     "ELSE " +
+     "BEGIN " +
+         "INSERT INTO firme (estensore, predefinitoEstensore) " +
+         "VALUES (@estensore, @predefinitoEstensore); " +
+     "END";
+                        command.Parameters.Add("@estensore", SqlDbType.VarChar, 50).Value = string.IsNullOrWhiteSpace(estensore) ? (object)DBNull.Value : estensore.Trim();
+                        command.Parameters.Add("@predefinitoEstensore", SqlDbType.Bit).Value = Ckest;
                         //command.CommandText = sql_Upd;
                     }
                     if (CkCdr == true && Ckest == false)
                     {
-                        sql_Upd = "update firme set cdr = @cdr, predefinitoCdr=@predefinitoCdr";
+                        sql_Upd = "IF EXISTS (SELECT 1 FROM firme  ) " +
+                           "BEGIN " +
+                               "update firme set cdr = @cdr, predefinitoCdr=@predefinitoCdr " +
+                           "END " +
+                           "ELSE " +
+                           "BEGIN " +
+                               "INSERT INTO firme (cdr,  predefinitoCdr) " +
+                               "VALUES (@cdr, @predefinitoCdr); " +
+                           "END";
 
 
-                        command.Parameters.AddWithValue("@cdr", (object)cdr ?? DBNull.Value);
-
-                        command.Parameters.AddWithValue("@predefinitoCdr", (object)CkCdr ?? DBNull.Value);
+                        command.Parameters.Add("@cdr", SqlDbType.VarChar, 50).Value = string.IsNullOrWhiteSpace(cdr) ? (object)DBNull.Value : cdr.Trim();
+                        command.Parameters.Add("@predefinitoCdr", SqlDbType.Bit).Value = CkCdr;
                         //command.CommandText = sql_Upd;
                     }
-                    else if (Ckest == true && CkCdr == true) {
-                        sql_Upd = "update firme set cdr = @cdr, predefinitoCdr=@predefinitoCdr,estensore = @estensore, predefinitoEstensore=@predefinitoEstensore";
-                        command.Parameters.AddWithValue("@estensore", (object)estensore ?? DBNull.Value);
-                        command.Parameters.AddWithValue("@predefinitoEstensore", (object)Ckest ?? DBNull.Value);
-                        command.Parameters.AddWithValue("@cdr", (object)cdr ?? DBNull.Value);
-
-                        command.Parameters.AddWithValue("@predefinitoCdr", (object)CkCdr ?? DBNull.Value);
-                        //command.CommandText = sql_Upd;
+                    else if (Ckest == true && CkCdr == true)
+                    {
+                        sql_Upd = "IF EXISTS (SELECT 1 FROM firme  ) " +
+    "BEGIN " +
+        "update firme set estensore = @estensore, predefinitoEstensore=@predefinitoEstensore, cdr = @cdr, predefinitoCdr=@predefinitoCdr " +
+    "END " +
+    "ELSE " +
+    "BEGIN " +
+        "INSERT INTO firme (estensore, cdr, predefinitoEstensore, predefinitoCdr) " +
+        "VALUES (@estensore, @cdr, @predefinitoEstensore, @predefinitoCdr); " +
+    "END";
+                        command.Parameters.Add("@estensore", SqlDbType.VarChar, 50).Value = string.IsNullOrWhiteSpace(estensore) ? (object)DBNull.Value : estensore.Trim();
+                        command.Parameters.Add("@cdr", SqlDbType.VarChar, 50).Value = string.IsNullOrWhiteSpace(cdr) ? (object)DBNull.Value : cdr.Trim();
+                        command.Parameters.Add("@predefinitoEstensore", SqlDbType.Bit).Value = Ckest;
+                        command.Parameters.Add("@predefinitoCdr", SqlDbType.Bit).Value = CkCdr;
                     }
-                        try
+                    try
+                    {
+                        command.CommandText = sql_Upd;
+                        res = command.ExecuteNonQuery();
+                    }
+
+                    catch (Exception ex)
+                    {
+
+                        if (!File.Exists(LogFile))
                         {
-                             command.CommandText = sql_Upd;
-                            res = command.ExecuteNonQuery();
+                            using (StreamWriter sw = File.CreateText(LogFile)) { }
                         }
 
-                        catch (Exception ex)
+                        using (StreamWriter sw = File.AppendText(LogFile))
                         {
-
-                            if (!File.Exists(LogFile))
-                            {
-                                using (StreamWriter sw = File.CreateText(LogFile)) { }
-                            }
-
-                            using (StreamWriter sw = File.AppendText(LogFile))
-                            {
-                                sw.WriteLine("Errore: " + ex.Message + @" - Errore in update Firme");
-                                sw.Close();
-                            }
-
-                            resp = false;
-
-
+                            sw.WriteLine("Errore: " + ex.Message + @" - Errore in update Firme");
+                            sw.Close();
                         }
+
+                        resp = false;
+
+
+                    }
                     conn.Close();
                     conn.Dispose();
                     return resp;
