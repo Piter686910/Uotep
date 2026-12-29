@@ -2500,7 +2500,7 @@ namespace Uotep.Classi
                 }
             }
         }
-        public void CreaPdfSchedaCarburante(DataTable schede, string estensore, string cdr)
+        public void CreaPdfSchedaCarburante(DataTable schede, string estensore, string cdr, string protocolloUscita)
         {
             // Usa il namespace corretto per la risorsa
             var assembly = Assembly.GetExecutingAssembly();
@@ -2555,7 +2555,7 @@ namespace Uotep.Classi
                                         .SetTextAlignment(TextAlignment.LEFT)
                                         .SetFontSize(8));
 
-                                    document.Add(new Paragraph("p. Il comandante di Reparto\n" + cdr)
+                                    document.Add(new Paragraph("Il comandante di Reparto\n" + cdr)
                                         .SetFixedPosition(360, 150, 300)
                                         .SetTextAlignment(TextAlignment.LEFT)
                                         .SetFontSize(10));
@@ -2572,10 +2572,14 @@ namespace Uotep.Classi
                                     float lineHeight = 20f;
 
                                     // --- TITOLI DEL REPORT ---
-                                    document.Add(new Paragraph($"Prot.: PG/" + schede.Rows[0].ItemArray[12].ToString() + "/__________________ di " + schede.Rows[0].ItemArray[11].ToString() + " " + schede.Rows[0].ItemArray[12].ToString())
-                                        .SetFixedPosition(leftMargin, currentY, 500)
-                                        .SetTextAlignment(TextAlignment.LEFT)
-                                        .SetFontSize(12));
+                                    //document.Add(new Paragraph($"Prot.: PG/" + schede.Rows[0].ItemArray[12].ToString() + "/__________________ di " + schede.Rows[0].ItemArray[11].ToString() + " " + schede.Rows[0].ItemArray[12].ToString())
+                                    //    .SetFixedPosition(leftMargin, currentY, 500)
+                                    //    .SetTextAlignment(TextAlignment.LEFT)
+                                    //    .SetFontSize(12));
+                                    document.Add(new Paragraph($"Prot.: "+ protocolloUscita +" di " + schede.Rows[0].ItemArray[11].ToString() + " " + schede.Rows[0].ItemArray[12].ToString())
+      .SetFixedPosition(leftMargin, currentY, 500)
+      .SetTextAlignment(TextAlignment.LEFT)
+      .SetFontSize(12));
 
                                     document.Add(new Paragraph($"U.O.TUTELA EDILIZIA E PATRIMONIO")
                                         .SetFixedPosition(leftMargin, currentY, usableWidth) // Area a tutta larghezza per allineare a destra

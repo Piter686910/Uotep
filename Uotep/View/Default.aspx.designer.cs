@@ -24,15 +24,6 @@ namespace Uotep
         protected global::System.Web.UI.WebControls.Panel pnlLogin;
 
         /// <summary>
-        /// Controllo lblm.
-        /// </summary>
-        /// <remarks>
-        /// Campo generato automaticamente.
-        /// Per la modifica, spostare la dichiarazione di campo dal file di progettazione al file code-behind.
-        /// </remarks>
-        protected global::System.Web.UI.WebControls.Label lblm;
-
-        /// <summary>
         /// Controllo TxtMatricola.
         /// </summary>
         /// <remarks>
@@ -51,15 +42,6 @@ namespace Uotep
         protected global::System.Web.UI.WebControls.HiddenField Hmatricola;
 
         /// <summary>
-        /// Controllo Label1.
-        /// </summary>
-        /// <remarks>
-        /// Campo generato automaticamente.
-        /// Per la modifica, spostare la dichiarazione di campo dal file di progettazione al file code-behind.
-        /// </remarks>
-        protected global::System.Web.UI.WebControls.Label Label1;
-
-        /// <summary>
         /// Controllo TxtPassw.
         /// </summary>
         /// <remarks>
@@ -76,15 +58,6 @@ namespace Uotep
         /// Per la modifica, spostare la dichiarazione di campo dal file di progettazione al file code-behind.
         /// </remarks>
         protected global::System.Web.UI.HtmlControls.HtmlGenericControl DivNewPassw;
-
-        /// <summary>
-        /// Controllo Label2.
-        /// </summary>
-        /// <remarks>
-        /// Campo generato automaticamente.
-        /// Per la modifica, spostare la dichiarazione di campo dal file di progettazione al file code-behind.
-        /// </remarks>
-        protected global::System.Web.UI.WebControls.Label Label2;
 
         /// <summary>
         /// Controllo txtNewPassw.

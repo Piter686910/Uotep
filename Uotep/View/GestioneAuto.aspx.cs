@@ -325,6 +325,7 @@ namespace Uotep
         {
             string estensore = txtEstensore.Text;
             string cdr = txtCDR.Text;
+            string protocolloUscita = txtProtocollo.Text;
             Manager mn = new Manager();
             DataTable scheda = mn.getListAuto(txtMese.Text, Convert.ToInt32(txtAnno.Text));
             // Ordina i dati per Sigla (numerica) e poi per Data (più recente prima)
@@ -340,7 +341,7 @@ namespace Uotep
 
             Routine stampa = new Routine();
             bool resp = mn.UpdFirme(txtCDR.Text, txtEstensore.Text, CkRicordaCdr.Checked, ckRicordaEstensore.Checked);
-            stampa.CreaPdfSchedaCarburante(datiOrdinati, estensore, cdr);
+            stampa.CreaPdfSchedaCarburante(datiOrdinati, estensore, cdr,protocolloUscita.ToUpper());
 
         }
         //I 19/12/26 Firme

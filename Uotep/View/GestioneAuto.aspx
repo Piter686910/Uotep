@@ -374,7 +374,12 @@
                 </div>
 
                 <div class="modal-body text-start">
-
+                    <div class="row g-3 mb-3">
+                        <div class="col-md-7">
+                            <label for="<%= txtProtocollo.ClientID %>" class="form-label">Protocollo Uscita</label>
+                            <asp:TextBox ID="txtProtocollo" runat="server" CssClass="form-control"></asp:TextBox>
+                        </div>
+                    </div>
                     <!-- Estensore (allineato a Protocollo) + Ricordami accanto al TextBox -->
                     <div class="row g-3 mb-3">
                         <div class="col-md-7">
