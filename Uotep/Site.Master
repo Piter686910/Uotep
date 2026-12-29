@@ -164,6 +164,26 @@
             font-size: 1rem; /* Ingrandito nome utente */
             font-weight: bold;
         }
+
+        .navbar-brand-logo {
+            display: inline-flex !important;
+            align-items: center;
+            gap: 10px;
+            padding-top: 1px !important;
+            padding-bottom: 1px !important;
+        }
+
+        .sfondo-LogoNapoli-default {
+            display: inline-block;
+            width: 55px; /* larghezza fissa per stare affiancata nella navbar */
+            height: 100px; 
+            flex: 0 0 auto;
+            background-image: url('<%= Page.ResolveClientUrl("~/FileComuni/ComNap.jpeg") %>');
+            background-repeat: no-repeat;
+            background-position: center;
+            background-size: contain;
+            opacity: 0.85;
+        }
     </style>
 </head>
 <body>
@@ -179,15 +199,18 @@
             </Scripts>
         </asp:ScriptManager>
 
-        <nav class="navbar navbar-inverse navbar-fixed-top navbar-custom">
-            <div class="container-fluid">
+        <nav class="navbar navbar-inverse navbar-fixed-top navbar-custom ">
+            <div class="container-fluid ">
                 <div class="navbar-header">
                     <button type="button" class="navbar-toggle" data-toggle="collapse" data-target=".navbar-collapse">
-                        <span class="icon-bar"></span><span class="icon-bar"></span><span class="icon-bar"></span>
+                        <span class="icon-bar"></span><span class="icon-bar "></span><span class="icon-bar"></span>
                     </button>
-                    <a class="navbar-brand nav-link active" href="~/View/Default.aspx" runat="server" style="color: white !important; font-weight: bold;">U.O.T.E.P. System</a>
-                </div>
 
+                    <a class="navbar-brand nav-link active navbar-brand-logo" href="~/View/Default.aspx" runat="server" style="color: white !important; font-weight: bold;">
+                        <span class="sfondo-LogoNapoli-default" aria-hidden="true"></span>
+                        <span>U.O.T.E.P. System</span>
+                    </a>
+                </div>
                 <div class="navbar-collapse collapse">
                     <ul class="nav navbar-nav">
 
@@ -313,6 +336,7 @@
                 <asp:Label ID="lblMsg" runat="server" CssClass="label label-danger" Style="display: block; margin-bottom: 10px;"></asp:Label>
                 <p>&copy; <%: DateTime.Now.Year %> - <strong>U.O.T.E.P.</strong> | Powered by <i style="color: red">Pietro Antonacci</i></p>
             </footer>
+
         </div>
         <%-- area popup --%>
         <div class="modal fade" id="SiteModal" tabindex="-1">
